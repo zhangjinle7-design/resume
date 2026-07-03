@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张晋乐 - 审核项目经理</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #1a6b8a;
+    --accent-light: #e8f3f8;
+    --accent-dark: #0f4c63;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --border: #e2e8f0;
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  }
+
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  /* header */
+  .header {
+    background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 48px 44px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    top: -60%;
+    right: -10%;
+    width: 360px;
+    height: 360px;
+    background: rgba(255,255,255,.04);
+    border-radius: 50%;
+  }
+  .header-name {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-title {
+    font-size: 16px;
+    font-weight: 400;
+    opacity: .85;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 14px;
+    opacity: .9;
+    position: relative;
+    z-index: 1;
+  }
+  .header-contact span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* card */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-light);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  /* education */
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .edu-school {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .edu-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .edu-major {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* work experience */
+  .work-item {
+    margin-bottom: 22px;
+  }
+  .work-item:last-child { margin-bottom: 0; }
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .work-company {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .work-role {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .work-location {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .work-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .work-detail {
+    font-size: 14px;
+    color: var(--text);
+    margin-top: 8px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .work-detail li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    line-height: 1.55;
+  }
+  .work-detail li::before {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .5;
+  }
+
+  /* project */
+  .project-item {
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .project-name {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .project-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .project-sub {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .project-detail {
+    font-size: 14px;
+    color: var(--text);
+    padding-left: 0;
+    list-style: none;
+  }
+  .project-detail li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 5px;
+    line-height: 1.55;
+  }
+  .project-detail li::before {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: .5;
+  }
+
+  /* personal summary */
+  .summary-text {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .summary-text p {
+    margin-bottom: 10px;
+  }
+  .summary-text p:last-child { margin-bottom: 0; }
+  .summary-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .summary-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .skill-item {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .skill-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent-dark);
+    margin-bottom: 4px;
+  }
+  .skill-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .skill-tag {
+    font-size: 12px;
+    background: #fff;
+    color: var(--text-secondary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  /* print */
+  @media print {
+    body { background: #fff; }
+    .page { padding: 20px 0; }
+    .card { box-shadow: none; border: 1px solid var(--border); break-inside: avoid; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 16px 12px; }
+    .header { padding: 32px 20px; }
+    .header-name { font-size: 28px; }
+    .header-contact { gap: 12px; font-size: 13px; }
+    .card { padding: 20px 16px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .work-header, .project-header { flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- header -->
+  <div class="header">
+    <div class="header-name">张晋乐</div>
+    <div class="header-title">审核项目经理 · 8年内容安全管理经验</div>
+    <div class="header-contact">
+      <span>陕西西安</span>
+      <span>18294280551</span>
+      <span>2289118175@qq.com</span>
+    </div>
+  </div>
+
+  <!-- personal summary -->
+  <div class="card">
+    <div class="card-title">个人总结</div>
+    <div class="summary-text">
+      <p><strong>定位：</strong>8年内容安全与审核领域经验，6年项目管理经验，擅长审核团队从0到1搭建与全流程运营管理。</p>
+      <p><strong>核心能力：</strong>精通文字、图片、视频及商品审核SOP，具备大型项目规划与交付能力；擅长甲方对接、SLA指标管理、成本控制与风险预判；熟悉互联网内容合规要求，具备政治敏感度与重大事件研判能力。</p>
+      <p><strong>关键成果：</strong>主导多个项目从0到1搭建（大模型标注、小红书生态笔记等），团队规模最高达100+人；项目准确率最高达99.75%，连续多个月超额交付；培养多名质检、组长及复审人员，具备成熟的梯队建设能力。</p>
+    </div>
+    <div class="summary-tags">
+      <span class="summary-tag">审核项目经理</span>
+      <span class="summary-tag">内容安全项目经理</span>
+      <span class="summary-tag">运营项目经理</span>
+    </div>
+  </div>
+
+  <!-- work experience -->
+  <div class="card">
+    <div class="card-title">工作经历</div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div>
+          <span class="work-company">深圳市法本信息西安分公司</span>
+          <span class="work-role">审核主管/项目经理</span>
+          <span class="work-location"> · 陕西西安</span>
+        </div>
+        <div class="work-date">2025.06 - 2026.06</div>
+      </div>
+      <ul class="work-detail">
+        <li>主导阿里商品审核项目全周期项目管理，连续12个月交付数据位居四家供应商首位，达成99.8%的交付合格率</li>
+        <li>从零搭建并管理120+人审核团队，统筹交付、招聘、运营、商务等跨部门资源，实现团队快速规模化与高效协同</li>
+        <li>设计并落地审核质量与人效提升SOP体系，覆盖5大核心环节，推动人均审核效率提升>40%，质检一次通过率提高至96%</li>
+      </ul>
+    </div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div>
+          <span class="work-company">鸿联九五</span>
+          <span class="work-role">运营主管/项目负责人</span>
+          <span class="work-location"> · 陕西西安</span>
+        </div>
+        <div class="work-date">2022.11 - 2025.05</div>
+      </div>
+      <ul class="work-detail">
+        <li>统筹70+人审核团队全流程管理，主导业务规划、人力配置、绩效考核及SLA指标达成，连续10个月高标交付</li>
+        <li>负责商家广告审核项目（普通队列+日化队列），两周内完成团队组建并达成质量指标，人效分别提升15%和8%</li>
+        <li>建立甲方对接机制与问题响应流程，优化审核规范与薪资方案，日化队列质量稳定在97%以上</li>
+        <li>动态调整团队规模（60-70人→35人），在业务波动中保持质量指标达标</li>
+        <li>曾负责大模型标注项目从0到1搭建（团队80-100人），完成质检体系建设及人才梯队培养</li>
+        <li>大模型项目质量改善后准确率84.35%（要求80%）、产量3.43（要求3），连续3个月竞品排名第一</li>
+        <li>交付4个小型项目，平均利润率35%</li>
+      </ul>
+    </div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div>
+          <span class="work-company">陕西今日头条科技有限公司</span>
+          <span class="work-role">审核组长</span>
+          <span class="work-location"> · 陕西西安</span>
+        </div>
+        <div class="work-date">2021.03 - 2022.10</div>
+      </div>
+      <ul class="work-detail">
+        <li>负责抖音平台商品信息审核与标注，协同质检、复审团队处理争议案例，持续优化业务指标，确保日常交付</li>
+        <li>竞聘成为代理组长后管理小组人员，整体正确率排名前三，个人绩效保持高位</li>
+        <li>搭建人才梯队，培养2名高潜人才、1名质检及1名复审人员，均具备独立承担任务能力</li>
+      </ul>
+    </div>
+
+    <div class="work-item">
+      <div class="work-header">
+        <div>
+          <span class="work-company">金华手速科技公司</span>
+          <span class="work-role">审核/质检</span>
+          <span class="work-location"> · 浙江金华</span>
+        </div>
+        <div class="work-date">2019.08 - 2021.01</div>
+      </div>
+      <ul class="work-detail">
+        <li>负责百度贴吧内容审核，6个月内个人准确率稳定在99.5%，连续4个月保持组内第一</li>
+        <li>通过客户认证后转岗质检及培训，质检通过率99.5%，累计培训新人35人次，全部达成客户出培标准</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- project experience -->
+  <div class="card">
+    <div class="card-title">项目经历</div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-name">阿里商品审核项目</span>
+        <span class="project-date">2025.06 - 2026.06</span>
+      </div>
+      <div class="project-sub">淘宝商品准入审核 &amp; 大模型标注</div>
+      <ul class="project-detail">
+        <li>主导120人规模跨职能团队，统筹12个月全周期项目管理，涵盖人员调度、客户对接、月度结算与流程优化</li>
+        <li>设计并落地全流程质量管控机制，审核准确率98.21%（超目标0.21%），领先同期三家竞品（97%–97.5%）</li>
+        <li>推动效能提升，人均产出达150%；优化一线绩效方案，人均薪资从3476提升至4211，增幅21.4%</li>
+        <li>重构项目利润模型，通过成本控制与资源调配，月均利润率由16.5%提升至25%，增长8.5%</li>
+        <li>建立人才培养体系，累计培养1名项目组长、1名质量培训负责人、6名高潜骨干，实现核心岗位梯队自主化</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-name">商家广告审核项目</span>
+        <span class="project-date">2024.03 - 2025.06</span>
+      </div>
+      <div class="project-sub">商家广告审核团队全流程管理</div>
+      <ul class="project-detail">
+        <li>项目规模：团队70+人，涵盖普通队列与日化队列，持续运营中</li>
+        <li>核心职责：主导业务规划、人力配置、绩效考核、SLA指标跟踪及甲方对接，建立问题响应流程</li>
+        <li>关键成果：两周内完成团队组建并达成质量指标，人效分别提升15%和8%，连续10个月高标交付</li>
+        <li>风险控制：动态调整团队规模（60-70人→35人），在业务波动中保持质量稳定在97%以上</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-name">大模型标注项目</span>
+        <span class="project-date">2023.09 - 2024.01</span>
+      </div>
+      <div class="project-sub">大模型标注项目从0到1搭建</div>
+      <ul class="project-detail">
+        <li>项目规模：团队80-100人，周期4个月，承接客户自有大模型训练数据标注需求</li>
+        <li>核心职责：独立负责项目从0到1全流程，包括需求拆解、进度计划、人员培训、品质人效提升及资源调度</li>
+        <li>关键成果：完成质检业务体系建设，准确率84.35%（超目标4.35%）、产量3.43（超目标14%），连续3个月竞品排名第一</li>
+        <li>商业价值：交付4个小型项目，平均利润率35%，客户对招聘表现给予表扬</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-name">小红书生态笔记审核项目</span>
+        <span class="project-date">2022.11 - 2023.09</span>
+      </div>
+      <div class="project-sub">小红书生态笔记审核项目从0搭建</div>
+      <ul class="project-detail">
+        <li>项目规模：团队50人，周期10个月，负责小红书平台生态笔记审核业务</li>
+        <li>核心职责：从0搭建项目，制定内容作业标准与流程，主导面试、培训、排班、绩效制定及客户对接</li>
+        <li>关键成果：5个月内除首月外均达成90%准确率要求，成熟期产量稳定达标</li>
+        <li>团队建设：培养1名质检、2名组长独立承担项目，完成人才梯队建设</li>
+      </ul>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header">
+        <span class="project-name">京东问答质检项目</span>
+        <span class="project-date">2022.11 - 2023.09</span>
+      </div>
+      <div class="project-sub">京东平台问答与店铺质检项目</div>
+      <ul class="project-detail">
+        <li>项目规模：团队50人，周期10个月，负责京东平台问答与店铺质检业务</li>
+        <li>关键成果：6个月准确率平均达99.75%（超目标0.75%），流程优化后产量提升20%，利润率增至27%</li>
+        <li>风险防控：组织时政培训，累计发现并处理涉政case超300条，两会及国庆期间实现0漏放</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- education -->
+  <div class="card">
+    <div class="card-title">教育经历</div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-school">天津城市职业学院</div>
+        <div class="edu-major">计算机信息管理</div>
+      </div>
+      <div class="edu-date">2016.09 - 2019.06</div>
+    </div>
+  </div>
+
+  <!-- skills -->
+  <div class="card">
+    <div class="card-title">专业技能</div>
+    <div class="skills-grid">
+
+      <div class="skill-item">
+        <div class="skill-name">审核与内容安全管理</div>
+        <div class="skill-desc">精通文字、图片、视频及商品审核流程，熟悉互联网平台审核SOP与合规要求</div>
+        <div class="skill-tags">
+          <span class="skill-tag">审核标准</span>
+          <span class="skill-tag">风险识别</span>
+          <span class="skill-tag">合规审查</span>
+          <span class="skill-tag">舆情应对</span>
+          <span class="skill-tag">内容安全</span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-name">项目管理</div>
+        <div class="skill-desc">5年项目管理经验，擅长项目从0到1搭建、全流程运营及交付管理</div>
+        <div class="skill-tags">
+          <span class="skill-tag">项目规划</span>
+          <span class="skill-tag">交付管理</span>
+          <span class="skill-tag">SLA管理</span>
+          <span class="skill-tag">运营优化</span>
+          <span class="skill-tag">成本控制</span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-name">团队管理</div>
+        <div class="skill-desc">具备130+人团队管理经验，擅长人员招聘、培训体系搭建、绩效设计与梯队建设</div>
+        <div class="skill-tags">
+          <span class="skill-tag">团队建设</span>
+          <span class="skill-tag">人才培养</span>
+          <span class="skill-tag">绩效考核</span>
+          <span class="skill-tag">排班管理</span>
+          <span class="skill-tag">梯队建设</span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-name">客户对接与沟通</div>
+        <div class="skill-desc">熟悉甲方对接流程，擅长需求沟通、问题响应及客户关系维护</div>
+        <div class="skill-tags">
+          <span class="skill-tag">客户沟通</span>
+          <span class="skill-tag">需求管理</span>
+          <span class="skill-tag">问题响应</span>
+          <span class="skill-tag">关系维护</span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-name">数据分析与流程优化</div>
+        <div class="skill-desc">具备数据分析能力，能通过数据发现问题并制定优化措施，实现人效与质量双提升</div>
+        <div class="skill-tags">
+          <span class="skill-tag">数据分析</span>
+          <span class="skill-tag">流程优化</span>
+          <span class="skill-tag">人效提升</span>
+          <span class="skill-tag">质量管理</span>
+        </div>
+      </div>
+
+      <div class="skill-item">
+        <div class="skill-name">合规与风险防控</div>
+        <div class="skill-desc">熟悉互联网内容合规要求，具备政治敏感度与重大事件研判能力，能有效管控内容风险</div>
+        <div class="skill-tags">
+          <span class="skill-tag">涉政敏感</span>
+          <span class="skill-tag">风险防控</span>
+          <span class="skill-tag">时政培训</span>
+          <span class="skill-tag">应急预案</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
